@@ -9,13 +9,12 @@
       }
     },
     "com.rren.prototype-grid": {
-      "version": "https://github.com/theRRenDev/prototype-grid.git",
+      "version": "file:com.rren.prototype-grid",
       "depth": 0,
-      "source": "git",
+      "source": "embedded",
       "dependencies": {
-        "com.unity.render-pipelines.universal": "17.0.0"
-      },
-      "hash": "f2c8ca2dde0e22800286e83e39e538870b550031"
+        "com.unity.render-pipelines.universal": "17.7.0"
+      }
     },
     "com.unity.burst": {
       "version": "2.0.0",

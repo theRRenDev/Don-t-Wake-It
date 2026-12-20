@@ -4,7 +4,7 @@
 
 This handbook defines the project's contributor conventions. [AGENTS.md](../AGENTS.md) gives assistants the corresponding working rules. If they diverge, follow this handbook for project conventions and bring both documents back into agreement.
 
-Open the project in **Unity 6000.7.0f1**. Check [ProjectVersion.txt](../ProjectSettings/ProjectVersion.txt) and the [package manifest](../Packages/manifest.json) before changing toolchains. The project uses Universal Render Pipeline (URP) **17.7.0**, Input System **6.7.0**, Unity UI **2.7.0**, and Unity Pipeline **1.2.0**. Prototype Grid is a Git package pinned in [packages-lock.json](../Packages/packages-lock.json).
+Open the project in **Unity 6000.7.0f1**. Check [ProjectVersion.txt](../ProjectSettings/ProjectVersion.txt) and the [package manifest](../Packages/manifest.json) before changing toolchains. The project uses Universal Render Pipeline (URP) **17.7.0**, Input System **6.7.0**, Unity UI **2.7.0**, and Unity Pipeline **1.2.0**. Prototype Grid is embedded in [Packages/com.rren.prototype-grid](../Packages/com.rren.prototype-grid).
 
 The enabled build scene and template default are both `Assets/!Project/Levels/Scenes/scene_main_game.unity`. The project retains two quality levels, PC and Mobile. Treat rendering and input changes as shared changes.
 

@@ -1,0 +1,12 @@
+{
+  "name": "com.rren.prototype-grid",
+  "version": "1.2.0",
+  "displayName": "Prototype Grid",
+  "description": "World-space greybox grid shader for URP, with seven ready-to-use color materials.",
+  "license": "MIT",
+  "unity": "6000.7",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.7.0"
+  },
+  "author": { "name": "Eren (RRen)" }
+}
