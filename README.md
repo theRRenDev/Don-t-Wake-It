@@ -11,8 +11,9 @@ One desk. Three buttons. Five minutes until the containment team arrives.
 [![URP 17.7](https://img.shields.io/badge/URP-17.7-2f5f9e)](https://docs.unity3d.com/Manual/urp/urp-introduction.html)
 ![Genre: Horror](https://img.shields.io/badge/Genre-Psychological_Horror-b3261e)
 ![Status: Early development](https://img.shields.io/badge/Status-Early_development-d4a017)
+![AI use: Docs and ideas only](https://img.shields.io/badge/AI_use-Docs_and_ideas_only-3f7a4d)
 
-[The game](#game) · [How to play](#play) · [Three cracks](#cracks) · [Patterns](#patterns) · [Progress](#progress) · [Open the project](#open)
+[The game](#game) · [How to play](#play) · [Three cracks](#cracks) · [Patterns](#patterns) · [Progress](#progress)
 
 </div>
 
@@ -20,6 +21,9 @@ One desk. Three buttons. Five minutes until the containment team arrives.
 
 > [!NOTE]
 > This is a course project in early development. The pictures on this page are **AI-generated concept art** from the design document, not screenshots. The sections below describe the planned game.
+
+> [!IMPORTANT]
+> **AI use:** In this project, AI was used only for documentation and for discussing ideas. The making of the game itself contains no AI elements.
 
 <a id="game"></a>
 
@@ -102,44 +106,6 @@ stateDiagram-v2
 - [ ] Testing and balance
 
 Read the full [Game Design Document](Docs/Dont-Wake-It-GDD.pdf) for every rule and number. It contains spoilers for both endings.
-
-<a id="open"></a>
-
-## 🔧 Open the project
-
-There is no playable build yet, but you can explore the project in Unity.
-
-1. Install [Git LFS](https://git-lfs.com), then clone the repository:
-
-   ```text
-   git clone https://github.com/theRRenDev/Don-t-Wake-It.git
-   ```
-
-2. Add the folder in Unity Hub and open it with Editor **6000.7.0f1**.
-3. Open [`scene_main_game.unity`](Assets/!Project/Levels/Scenes/scene_main_game.unity) in `Assets/!Project/Levels/Scenes`.
-
-<details>
-<summary><b>📁 Project layout</b></summary>
-
-```text
-Assets/
-  !Project/
-    _Scripts/    Core, Player, Gameplay, Interfaces, UI, Editor
-    Audio/       Music, SFX
-    Data/        ScriptableObject configuration
-    Graphics/    Animations, Materials, Models, Shaders, Textures, VFX
-    Levels/      Physics, Prefabs, Scenes, Scenes/Sandbox
-    Prototype/   Isolated experiments
-    UI/          Fonts, Prefabs, Sprites
-  Settings/      URP pipelines, renderers, volume profiles, input_player
-  ThirdParty/    Unmodified vendor assets
-Docs/            GDD, Project_Guidelines.md, Images, Architecture, Plans
-Packages/        Dependencies and the Blockout Cube editor tool
-```
-
-</details>
-
-Working on the code? Start with the [Project Guidelines](Docs/Project_Guidelines.md). They also cover branches and commits. AI assistants follow the [Agent Rules](AGENTS.md).
 
 ---
 
