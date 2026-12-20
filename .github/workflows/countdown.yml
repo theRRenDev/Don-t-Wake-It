@@ -1,0 +1,30 @@
+name: Countdown
+
+on:
+  schedule:
+    # Just after midnight in Turkey, with a second run in case GitHub drops the first.
+    - cron: "7 21 * 12 *"
+    - cron: "7 1 * 12 *"
+  push:
+    branches: [main]
+    paths: [".github/countdown.sh", ".github/workflows/countdown.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: countdown
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Draw and publish to the countdown branch
+        run: |
+          bash .github/countdown.sh > "$RUNNER_TEMP/countdown.svg"
+          git switch --orphan countdown
+          mv "$RUNNER_TEMP/countdown.svg" .
+          git add countdown.svg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "[PROJECT] Update countdown"
+          git push --force origin countdown

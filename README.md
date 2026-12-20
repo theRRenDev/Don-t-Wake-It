@@ -13,6 +13,8 @@ One desk. Three buttons. Five minutes until the containment team arrives.
 ![Status: Early development](https://img.shields.io/badge/Status-Early_development-d4a017)
 ![AI use: Docs and ideas only](https://img.shields.io/badge/AI_use-Docs_and_ideas_only-3f7a4d)
 
+<img src="https://raw.githubusercontent.com/theRRenDev/Don-t-Wake-It/countdown/countdown.svg" alt="Countdown in days to the project deadline, 31 December 2026 at 23:59 Turkey time" width="420">
+
 [The game](#game) · [How to play](#play) · [Three cracks](#cracks) · [Patterns](#patterns) · [Progress](#progress)
 
 </div>
