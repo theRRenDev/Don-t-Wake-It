@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-labelledby="t">
+  <title id="t">Don't Wake It. Specimen 07. Containment time 05:00.</title>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="75%">
+      <stop offset="0" stop-color="#8fbf8a" stop-opacity=".5"/>
+      <stop offset=".5" stop-color="#2c4a35" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#070b09" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4v2H0z" fill="#000" opacity=".22"/></pattern>
+    <pattern id="tape" width="40" height="14" patternUnits="userSpaceOnUse"><path d="M0 0h40v14H0z" fill="#14140f"/><path d="M0 14 14 0h20L20 14z" fill="#d4a017"/></pattern>
+  </defs>
+  <style>
+    text{font-family:"Courier New",Courier,monospace;font-weight:700;text-anchor:middle}
+    .lamp{animation:flicker 7s infinite}
+    .egg{transform-origin:1070px 258px;animation:rock 6s infinite}
+    .colon{animation:blink 1s steps(1) infinite}
+    @keyframes flicker{0%,91%,94%,97%,100%{opacity:1}92%,95%{opacity:.35}}
+    @keyframes rock{0%,70%,100%{transform:rotate(0)}74%,82%,90%{transform:rotate(-7deg)}78%,86%{transform:rotate(7deg)}}
+    @keyframes blink{50%{opacity:.2}}
+    @media (prefers-reduced-motion:reduce){.lamp,.egg,.colon{animation:none}}
+  </style>
+  <path d="M0 0h1280v360H0z" fill="#070b09"/>
+  <g class="lamp"><path d="M0 0h1280v360H0z" fill="url(#glow)"/><path d="M440 14h400v12H440z" fill="#f4f1cf"/></g>
+  <path d="M0 0h1280v8H0z" fill="url(#tape)"/><path d="M0 352h1280v8H0z" fill="url(#tape)"/>
+  <text x="640" y="92" font-size="22" letter-spacing="8" fill="#8fbf8a">SPECIMEN 07</text>
+  <text x="640" y="192" font-size="82" textLength="620" lengthAdjust="spacingAndGlyphs" fill="#e6dcc0">DON'T WAKE IT</text>
+  <text x="640" y="244" font-size="22" fill="#b5ad95">Keep the egg asleep. Five minutes. Three cracks.</text>
+  <g transform="translate(-40 0)"><path d="M112 144h196v84H112z" fill="#120806" stroke="#4a3a30" stroke-width="6"/>
+    <text x="210" y="204" font-size="52" fill="#ff4a1c">05<tspan class="colon">:</tspan>00</text></g>
+  <g class="egg"><path d="M1070 110c38 0 62 62 62 94 0 34-28 54-62 54s-62-20-62-54c0-32 24-94 62-94z" fill="#d8cfb0"/>
+    <path d="M1070 110c-38 0-62 62-62 94 0 34 28 54 62 54-30-14-44-34-44-62s18-72 44-86z" fill="#8fbf8a" opacity=".45"/>
+    <path d="m1076 122-10 22 14 18-12 22 10 20" fill="none" stroke="#14140f" stroke-width="4"/></g>
+  <path d="M1000 254h140v26h-140z" fill="#2b2622" stroke="#5a3a24" stroke-width="3"/>
+  <g font-size="18" fill="#f3ead2">
+    <path d="M452 276h112v38H452z" fill="#b3261e"/><text x="508" y="301">HEAT</text>
+    <path d="M584 276h112v38H584z" fill="#8a6508"/><text x="640" y="301">MUSIC</text>
+    <path d="M716 276h112v38H716z" fill="#2f5f9e"/><text x="772" y="301">COOL</text>
+  </g>
+  <path d="M0 0h1280v360H0z" fill="url(#scan)"/>
+</svg>
