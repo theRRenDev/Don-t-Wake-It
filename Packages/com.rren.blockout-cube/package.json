@@ -1,0 +1,10 @@
+{
+  "name": "com.rren.blockout-cube",
+  "version": "1.0.0",
+  "displayName": "Blockout Cube",
+  "description": "One-sided cube resizing and editable transform pivots for level blockouts.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.modules.physics": "1.0.0"
+  }
+}

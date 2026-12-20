@@ -1,5 +1,13 @@
 {
   "dependencies": {
+    "com.rren.blockout-cube": {
+      "version": "file:com.rren.blockout-cube",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.modules.physics": "1.0.0"
+      }
+    },
     "com.rren.prototype-grid": {
       "version": "https://github.com/theRRenDev/prototype-grid.git",
       "depth": 0,
@@ -7,7 +15,7 @@
       "dependencies": {
         "com.unity.render-pipelines.universal": "17.0.0"
       },
-      "hash": "65b29661d8f6c669163e82a05f8c11064868fc30"
+      "hash": "f2c8ca2dde0e22800286e83e39e538870b550031"
     },
     "com.unity.burst": {
       "version": "2.0.0",

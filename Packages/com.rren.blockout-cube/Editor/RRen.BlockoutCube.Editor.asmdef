@@ -1,0 +1,10 @@
+{
+  "name": "RRen.BlockoutCube.Editor",
+  "rootNamespace": "RRen.BlockoutCube.Editor",
+  "references": [
+    "RRen.BlockoutCube"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}
