@@ -1,32 +1,28 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Reads the player's input and passes it to the player's components.
 [RequireComponent(typeof(PlayerCameraController))]
 public class PlayerController : MonoBehaviour
 {
-
+    [Header("Input")]
     [SerializeField] private InputActionReference lookAction;
-    private PlayerCameraController cameraController;
-    private InputAction lookInput;
 
+    private PlayerCameraController _cameraController;
 
-    void Awake()
+    private void Awake()
     {
-        cameraController = GetComponent<PlayerCameraController>();
+        _cameraController = GetComponent<PlayerCameraController>();
 
         if (lookAction == null || lookAction.action == null)
         {
-            Debug.LogError("The lookAction is missing!");
+            Debug.LogError("Look Action is not assigned.", this);
             enabled = false;
-            return;
         }
-
-        lookInput = lookAction.action;
     }
 
-    void Update()
+    private void Update()
     {
-        Vector2 lookDelta = lookInput.ReadValue<Vector2>();
-        cameraController.Look(lookDelta);
+        _cameraController.Look(lookAction.action.ReadValue<Vector2>());
     }
 }
