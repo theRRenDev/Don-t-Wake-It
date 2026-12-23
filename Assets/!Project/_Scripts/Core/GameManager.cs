@@ -1,17 +1,16 @@
 using UnityEngine;
-using UnityEngine.InputSystem.LowLevel;
 
 public class GameManager : MonoBehaviour
 {
     [Header("Round")]
-    [SerializeField, Min(1f)] private float roundDuraiton = 300f;
-    public float RemeiningTime { get; private set; }
+    [SerializeField, Min(1f)] private float roundDuration = 300f;
+    public float RemainingTime { get; private set; }
 
-    public GameState State;
+    public GameState State { get; private set; }
 
     private void Awake()
     {
-        RemeiningTime = roundDuraiton;
+        RemainingTime = roundDuration;
     }
 
     [ContextMenu("Start Round")]
@@ -27,8 +26,8 @@ public class GameManager : MonoBehaviour
     {
         if (State != GameState.Playing) return;
 
-        RemeiningTime = Mathf.Max(0f, RemeiningTime - Time.deltaTime);
-        if (RemeiningTime > 0f) return;
+        RemainingTime = Mathf.Max(0f, RemainingTime - Time.deltaTime);
+        if (RemainingTime > 0f) return;
 
         State = GameState.Won;
         Debug.Log("Round Won");
