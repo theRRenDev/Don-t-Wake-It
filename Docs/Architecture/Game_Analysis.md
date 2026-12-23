@@ -33,15 +33,15 @@ Ekranda görünmeyen gizli bir tehlike barı var. Semptom varken hiçbir şey ya
 
 ## 3. Scriptler
 
-Toplam **21 script**: 2 tanesi başlandı, 19 tanesi yazılacak. Yollar `Assets/!Project/_Scripts/` altındadır.
+Toplam **23 script**. Yollar `Assets/!Project/_Scripts/` altındadır.
 
 | No | Script | Klasör | Tür | Tek işi |
 | --- | --- | --- | --- | --- |
 | 1 | `GameManager` | `Core/` | MonoBehaviour | Turu yönetir: başlangıç, kalan süre, çatlak sayısı, sonuç |
 | 2 | `EndingDirector` | `Core/` | MonoBehaviour | Kazanma ve kaybetme sahnelerini oynatır |
 | 3 | `GameConfig` | `Core/` | ScriptableObject | Denge ayarlarını tutar: dakikalara göre bekleme ve çatlama süreleri, tedavi süresi |
-| 4 | `PlayerController` (başlandı) | `Player/` | MonoBehaviour | Fareyi okur, basılı cihazı ve başlat tuşunu bildirir |
-| 5 | `PlayerCameraController` (başlandı) | `Player/` | MonoBehaviour | Kamerayı küçük açılarla döndürür |
+| 4 | `PlayerController` | `Player/` | MonoBehaviour | Fareyi okur, tıklanan tuşu bulur, basılı cihazı bildirir |
+| 5 | `PlayerCameraController` | `Player/` | MonoBehaviour | Kamerayı küçük açılarla döndürür |
 | 6 | `IEggState` | `Interfaces/` | Interface | Ortak sözleşme: `Enter`, `Tick`, `Exit` |
 | 7 | `Egg` | `Gameplay/` | MonoBehaviour | Aktif durumu, tehlikeyi, ilerlemeyi ve bırakma süresini tutar, durumu değiştirir |
 | 8 | `SymptomState` | `Gameplay/` | Abstract class | Üç semptomun ortak tehlike ve ilerleme hesabını yapar |
@@ -58,6 +58,8 @@ Toplam **21 script**: 2 tanesi başlandı, 19 tanesi yazılacak. Yollar `Assets/
 | 19 | `EggView` | `Gameplay/` | MonoBehaviour | Titreme, nabız, sallanma ve buharı gösterir |
 | 20 | `EggAudio` | `Gameplay/` | MonoBehaviour | Semptom seslerini ve tehlikeye göre hızlanan kalp atışını çalar |
 | 21 | `ClockView` | `UI/` | MonoBehaviour | Kalan süreyi masadaki saatte gösterir |
+| 22 | `GameState` | `Core/` | Enum | Turun durumlarını adlandırır: bekliyor, oynanıyor, kazanıldı, kaybedildi |
+| 23 | `StartButton` | `Gameplay/` | MonoBehaviour | Basılınca `GameManager`'a turu başlatmasını söyler |
 
 ### Desenler
 
@@ -77,7 +79,7 @@ Toplam **21 script**: 2 tanesi başlandı, 19 tanesi yazılacak. Yollar `Assets/
 
 ### Yazma sırası
 
-1. `GameManager`, `ClockView`
+1. `GameState`, `GameManager`, `ClockView`, `StartButton`
 2. `GameConfig`, `DeviceType`, `IEggState`, `Egg`, `SleepingState`, `SymptomState`, `ColdState`
 3. `PlayerController` tuşları, `Device`
 4. `HotState`, `AgitatedState`
