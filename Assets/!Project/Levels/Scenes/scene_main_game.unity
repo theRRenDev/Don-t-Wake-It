@@ -1843,7 +1843,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCameraController
   playerCamera: {fileID: 330585545}
-  mouseSensitivity: 0.1
   maxYaw: 20
   maxPitch: 10
 --- !u!114 &1145241318
@@ -1858,7 +1857,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecdff7802fea7f04ca940f2c1c6e7e1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   pressAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   pointAction: {fileID: -1654692200621890270, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   playerCamera: {fileID: 330585545}
@@ -2095,6 +2093,7 @@ GameObject:
   - component: {fileID: 1386950053}
   - component: {fileID: 1386950052}
   - component: {fileID: 1386950051}
+  - component: {fileID: 1386950054}
   - component: {fileID: 1386950050}
   m_Layer: 0
   m_Name: Egg
@@ -2212,6 +2211,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.75, y: 1.2500002, z: 1}
   m_Center: {x: 0, y: 0.25000006, z: 0}
+--- !u!114 &1386950054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386950048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b99fe16c2d901f54296c8602df064d87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Egg
 --- !u!1 &1405384059
 GameObject:
   m_ObjectHideFlags: 0

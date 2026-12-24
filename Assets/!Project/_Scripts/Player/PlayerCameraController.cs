@@ -7,8 +7,6 @@ public class PlayerCameraController : MonoBehaviour
     [SerializeField] private Camera playerCamera;
 
     [Header("Look")]
-    [Tooltip("Degrees turned per pixel of mouse movement.")]
-    [SerializeField, Min(0f)] private float mouseSensitivity = 0.1f;
     [Tooltip("Largest turn to the left or right, in degrees.")]
     [SerializeField, Range(0f, 90f)] private float maxYaw = 20f;
     [Tooltip("Largest tilt up or down, in degrees.")]
@@ -30,12 +28,17 @@ public class PlayerCameraController : MonoBehaviour
         _initialRotation = playerCamera.transform.localRotation;
     }
 
-    public void Look(Vector2 lookDelta)
+    public void Look(Vector2 pointerPosition)
     {
         if (playerCamera == null) return;
 
-        _yaw = Mathf.Clamp(_yaw + lookDelta.x * mouseSensitivity, -maxYaw, maxYaw);
-        _pitch = Mathf.Clamp(_pitch + lookDelta.y * mouseSensitivity, -maxPitch, maxPitch);
+        float ratioX = pointerPosition.x / playerCamera.pixelWidth;
+        float offsetX = Mathf.Clamp(ratioX * 2f - 1f, -1f, 1f);
+        _yaw = offsetX * maxYaw;
+
+        float ratioY = pointerPosition.y / playerCamera.pixelHeight;
+        float offsetY = Mathf.Clamp(ratioY * 2f - 1f, -1f, 1f);
+        _pitch = offsetY * maxPitch;
 
         playerCamera.transform.localRotation = _initialRotation * Quaternion.Euler(-_pitch, _yaw, 0f);
     }

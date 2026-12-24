@@ -6,8 +6,6 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [Header("Input")]
-    [SerializeField] private InputActionReference lookAction;
-
     [SerializeField] private InputActionReference pressAction;
     [SerializeField] private InputActionReference pointAction;
     [SerializeField] private Camera playerCamera;
@@ -18,16 +16,16 @@ public class PlayerController : MonoBehaviour
     {
         _cameraController = GetComponent<PlayerCameraController>();
 
-        if (lookAction == null || lookAction.action == null || pressAction == null || pointAction == null || playerCamera == null)
+        if (pressAction == null || pointAction == null || playerCamera == null)
         {
-            Debug.LogError("Look Action is not assigned.", this);
+            Debug.LogError("A required reference is not assigned.", this);
             enabled = false;
         }
     }
 
     private void Update()
     {
-        _cameraController.Look(lookAction.action.ReadValue<Vector2>());
+        _cameraController.Look(pointAction.action.ReadValue<Vector2>());
 
         if (pressAction.action.WasPressedThisFrame())
             PressButton();
