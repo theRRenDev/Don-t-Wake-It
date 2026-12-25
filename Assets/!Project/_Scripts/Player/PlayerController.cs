@@ -10,6 +10,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference pointAction;
     [SerializeField] private Camera playerCamera;
 
+    public DeviceType HeldDevice { get; private set; }
+
     private PlayerCameraController _cameraController;
 
     private void Awake()
@@ -25,10 +27,14 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        _cameraController.Look(pointAction.action.ReadValue<Vector2>());
+        if (HeldDevice == DeviceType.None)
+            _cameraController.Look(pointAction.action.ReadValue<Vector2>());
 
         if (pressAction.action.WasPressedThisFrame())
             PressButton();
+
+        if (pressAction.action.WasReleasedThisFrame())
+            HeldDevice = DeviceType.None;
     }
 
     private void PressButton()
@@ -38,5 +44,7 @@ public class PlayerController : MonoBehaviour
 
         if (!Physics.Raycast(ray, out RaycastHit hit)) return;
         if (hit.collider.TryGetComponent(out StartButton startButton)) startButton.Press();
+
+        if (hit.collider.TryGetComponent(out Device device)) HeldDevice = device.Type;
     }
 }
