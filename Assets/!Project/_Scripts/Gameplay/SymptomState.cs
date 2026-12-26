@@ -3,10 +3,6 @@ using UnityEngine;
 // Shares the treatment, danger and release rules of every symptom.
 public abstract class SymptomState : IEggState
 {
-    private const float MinTreatmentDuration = 2f;
-    private const float MaxTreatmentDuration = 4f;
-    private const float ReleaseDuration = 1f;
-
     protected readonly Egg _egg;
 
     private float _treatmentDuration;
@@ -26,8 +22,8 @@ public abstract class SymptomState : IEggState
 
     public void Enter()
     {
-        _treatmentDuration = Random.Range(MinTreatmentDuration, MaxTreatmentDuration);
-        _crackDuration = _egg.CrackDuration;
+        _treatmentDuration = _egg.Config.GetRandomTreatmentDuration();
+        _crackDuration = _egg.Config.GetCrackDuration(_egg.ElapsedTime);
         _mustReleaseFirst = true;
         _egg.SetTreatment(0f, 0f);
         Debug.Log($"{GetType().Name} started");
@@ -79,6 +75,6 @@ public abstract class SymptomState : IEggState
         }
 
         _releaseTime += deltaTime;
-        if (_releaseTime > ReleaseDuration) _egg.ChangeState(CreateOvertreatedState());
+        if (_releaseTime > _egg.Config.ReleaseDuration) _egg.ChangeState(CreateOvertreatedState());
     }
 }

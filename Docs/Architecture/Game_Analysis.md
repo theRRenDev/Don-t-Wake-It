@@ -43,7 +43,7 @@ Toplam **23 script**. Yollar `Assets/!Project/_Scripts/` altındadır.
 | 4 | `PlayerController` | `Player/` | MonoBehaviour | Fareyi okur, tıklanan tuşu bulur, basılı cihazı bildirir |
 | 5 | `PlayerCameraController` | `Player/` | MonoBehaviour | Kamerayı küçük açılarla döndürür |
 | 6 | `IEggState` | `Interfaces/` | Interface | Ortak sözleşme: `Enter`, `Tick`, `Exit` |
-| 7 | `Egg` | `Gameplay/` | MonoBehaviour | Aktif durumu, tehlikeyi, ilerlemeyi ve tempo sürelerini tutar, durumu değiştirir |
+| 7 | `Egg` | `Gameplay/` | MonoBehaviour | Aktif durumu, tehlikeyi, ilerlemeyi ve geçen süreyi tutar, durumu değiştirir |
 | 8 | `SymptomState` | `Gameplay/` | Abstract class | Üç semptomun ortak tehlike, ilerleme ve bırakma süresi hesabını yapar |
 | 9 | `SleepingState` | `Gameplay/` | Class | Bekler, sonra rastgele bir semptom seçer |
 | 10 | `ColdState` | `Gameplay/` | Class | Doğru cihaz ısıtıcı, fazlası `HotState` |

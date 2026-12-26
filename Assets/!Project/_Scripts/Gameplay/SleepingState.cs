@@ -13,7 +13,7 @@ public class SleepingState : IEggState
 
     public void Enter()
     {
-        _remainingTime = _egg.RestDuration;
+        _remainingTime = _egg.Config.GetRandomRestDuration(_egg.ElapsedTime);
         _egg.SetTreatment(0f, 0f);
         Debug.Log("The egg is sleeping");
     }

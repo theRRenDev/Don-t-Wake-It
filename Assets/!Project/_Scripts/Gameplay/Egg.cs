@@ -5,15 +5,16 @@ public class Egg : MonoBehaviour
 {
     private IEggState _currentState;
 
+    public IEggState CurrentState => _currentState;
     public float Progress { get; private set; }
     public float Danger { get; private set; }
-    public float RestDuration { get; private set; }
-    public float CrackDuration { get; private set; }
+    public float ElapsedTime { get; private set; }
+    public GameConfig Config { get; private set; }
 
-    public void SetPacing(float restDuration, float crackDuration)
+    public void Initialize(GameConfig config)
     {
-        RestDuration = restDuration;
-        CrackDuration = crackDuration;
+        Config = config;
+        ElapsedTime = 0f;
     }
 
     public void SetTreatment(float progress, float danger)
@@ -32,6 +33,8 @@ public class Egg : MonoBehaviour
     public void Tick(DeviceType heldDevice, float deltaTime)
     {
         if (_currentState == null) return;
+
+        ElapsedTime += deltaTime;
         _currentState.Tick(heldDevice, deltaTime);
     }
 }
